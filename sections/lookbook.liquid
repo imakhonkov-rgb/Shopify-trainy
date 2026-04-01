@@ -1,0 +1,168 @@
+
+<section class="lookbook">
+  <div class="lookbook__container 
+      image-{{ section.settings.image_position }} 
+      mobile-{{ section.settings.mobile_image_position }}
+    ">
+    
+    <div class="lookbook__image">
+      <img src="{{ section.settings.image | image_url }}" alt="">
+    </div>
+
+    <div class="lookbook__content">
+      <h2 class="h2">{{ section.settings.title }}</h2>
+      <p>{{ section.settings.description }}</p>
+
+      <button id="open-lookbook" 
+              class="button button--primary"
+              aria-haspopup="dialog" 
+              aria-controls="lookbook-modal">
+        Shop the look
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Modal -->
+  <div class="lookbook-modal"
+       id="lookbook-modal" 
+       role="dialog" 
+       aria-modal="true" 
+       aria-labelledby="lookbook-title" 
+       tabindex="-1">
+    <div class="lookbook-modal__content">
+      <h2 id="modal-title" class="visually-hidden">Product Lookbook</h2>
+      <button class="lookbook-modal__close" 
+              id="close-lookbook"
+              aria-label="Close modal">✕</button>
+
+      <div class="lookbook-modal__layout">
+        <div class="lookbook-products-list">
+          {% for block in section.blocks %}
+            {% assign product = block.settings.product %}
+            
+            {% if product %}
+              <div class="product-card-item" data-image="{{ product.featured_image | image_url: width: 800 }}">
+                <a href="{{ product.url }}" class="product-card-item__link">
+                  <div class="product-card-item__image">
+                    <img src="{{ product.featured_image | image_url: width: 200 }}" alt="{{ product.title }}" loading="lazy">
+                  </div>
+                </a>
+                
+                {% if product.available %}
+                  <div class="product-card-item__info">
+                    <p class="product-title">{{ product.title }}</p>
+                    <span class="product-price">{{ product.price | money }}</span>
+                    <div class="product-card-item__form">
+                      {%- assign product_form_id = 'quick-add-' | append: section.id | append: product.id -%}
+                      
+                      {% if product.has_only_default_variant %}
+                        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                        <button type="button" class="button button--secondary quick-add-submit" data-variant-id="{{ product.selected_or_first_available_variant.id }}">
+                          {{ 'products.product.add_to_cart' | t | default: 'Add' }}
+                        </button>
+                      {% else %}
+                        <div class="product-card-item__variants">
+                          
+                          <p>Size</p>
+                          <select name="id" class="variant-select">
+                            {% for variant in product.variants %}
+                              <option value="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>
+                                {{ variant.title }}
+                              </option>
+                            {% endfor %}
+                          </select>
+                          <button type="button" class="button button--secondary quick-add-submit">
+                            {{ 'products.product.add_to_cart' | t | default: '+' }}
+                          </button>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% else %}
+                  <button class="button" disabled>Sold out</button>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="lookbook-modal__preview">
+          <a href="" id="main-lookbook-link">
+            <img id="main-lookbook-image" src="" alt="Preview">
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Lookbook",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Lookbook image"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Layout"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "select",
+      "id": "mobile_image_position",
+      "label": "Mobile image position",
+      "default": "above",
+      "options": [
+        { "value": "above", "label": "Above title" },
+        { "value": "below", "label": "Below title" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lookbook"
+    }
+  ]
+}
+{% endschema %}

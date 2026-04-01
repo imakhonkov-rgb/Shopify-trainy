@@ -1,0 +1,217 @@
+.lookbook {
+  display: block;
+  width: 100%;
+}
+.lookbook__container {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+@media (max-width: 767px) {
+  .lookbook__container.mobile-above {
+    flex-direction: column;
+  }
+  .lookbook__container.mobile-below {
+    flex-direction: column-reverse;
+  }
+}
+@media (min-width: 768px) {
+  .lookbook__container.image-right {
+    flex-direction: row-reverse;
+  }
+  .lookbook__container.image-left {
+    flex-direction: row;
+  }
+}
+.lookbook__image {
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .lookbook__image {
+    width: 50%;
+  }
+}
+.lookbook__image img {
+  width: 100%;
+}
+.lookbook__content {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px 0;
+}
+@media (min-width: 768px) {
+  .lookbook__content {
+    width: 50%;
+  }
+}
+
+.lookbook-modal {
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  z-index: 9999;
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.lookbook-modal.is-active {
+  display: flex;
+  opacity: 1;
+  visibility: visible;
+}
+.lookbook-modal__content {
+  background: #fff;
+  width: 90%;
+  max-width: 1000px;
+  height: 60vh;
+  margin: 5vh auto;
+  position: relative;
+  overflow: hidden;
+  padding-top: 40px;
+}
+@media (max-width: 767px) {
+  .lookbook-modal__content {
+    height: 80vh;
+  }
+}
+.lookbook-modal__layout {
+  display: flex;
+  height: 100%;
+}
+@media (max-width: 767px) {
+  .lookbook-modal__layout {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+.lookbook-modal .lookbook-products-list {
+  width: 40%;
+  overflow-y: auto;
+  padding: 20px;
+  position: relative;
+}
+@media (min-width: 768px) {
+  .lookbook-modal .lookbook-products-list::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 20px;
+    top: 20px;
+    width: 1px;
+    height: auto;
+    background-color: #eee;
+  }
+}
+@media (max-width: 767px) {
+  .lookbook-modal .lookbook-products-list {
+    width: 100%;
+    height: 50%;
+  }
+}
+.lookbook-modal .lookbook-products-list::-webkit-scrollbar {
+  width: 5px;
+}
+.lookbook-modal .lookbook-products-list::-webkit-scrollbar-thumb {
+  background: #ccc;
+}
+.lookbook-modal .lookbook-products-list .product-card-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  color: #000;
+  transition: opacity 0.3s;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+@media (max-width: 767px) {
+  .lookbook-modal .lookbook-products-list .product-card-item {
+    flex-direction: column;
+    width: 100%;
+  }
+}
+.lookbook-modal .lookbook-products-list .product-card-item:hover {
+  opacity: 0.7;
+}
+.lookbook-modal .lookbook-products-list .product-card-item img {
+  width: 80px;
+  height: 100px;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+@media (max-width: 767px) {
+  .lookbook-modal .lookbook-products-list .product-card-item img {
+    width: 100%;
+    height: auto;
+  }
+}
+.lookbook-modal .lookbook-products-list .product-card-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+.lookbook-modal .lookbook-products-list .product-card-item__info .product-card-item__title {
+  font-size: 14px;
+}
+.lookbook-modal .lookbook-products-list .product-card-item__info .product-card-item__price {
+  font-size: 12px;
+  color: #555;
+}
+.lookbook-modal .lookbook-products-list .product-card-item__variants {
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+}
+.lookbook-modal .lookbook-products-list .product-card-item__variants :last-child {
+  margin-left: auto;
+}
+.lookbook-modal .lookbook-products-list .product-card-item__variants .variant-select {
+  border: none;
+}
+.lookbook-modal__preview {
+  align-items: center;
+  display: flex;
+  padding: 20px;
+  justify-content: center;
+  width: 60%;
+}
+@media (max-width: 767px) {
+  .lookbook-modal__preview {
+    width: 100%;
+    height: 50%;
+    overflow: hidden;
+  }
+}
+.lookbook-modal__preview #main-lookbook-link {
+  display: block;
+  height: 100%;
+}
+.lookbook-modal__preview img {
+  max-width: 100%;
+  max-height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.lookbook-modal__close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 100;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}/*# sourceMappingURL=lookbook.css.map */
