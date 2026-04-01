@@ -1,0 +1,199 @@
+.lookbook {
+    display: block;
+    width: 100%;
+
+    &__container {
+        display: flex;
+        flex-wrap: nowrap;
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+
+        @media (max-width: 767px) {
+            &.mobile-above { flex-direction: column; }
+            &.mobile-below { flex-direction: column-reverse; }
+        }
+
+        @media (min-width: 768px) {
+            &.image-right { flex-direction: row-reverse; }
+            &.image-left { flex-direction: row; }
+        }
+    }
+
+    &__image {
+        width: 100%;
+
+        @media (min-width: 768px) { width: 50%; }
+        img { width: 100%; }
+    }
+
+    &__content {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 20px 0;
+        @media (min-width: 768px) { width: 50%; }
+    }
+}
+
+.lookbook-modal {
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    z-index: 9999;
+
+    //initial modal state
+    display: none;
+    opacity: 0;
+    visibility: hidden;
+    
+    &.is-active {
+        display: flex;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    &__content {
+        background: #fff;
+        width: 90%;
+        max-width: 1000px;
+        height: 60vh;
+        margin: 5vh auto;
+        position: relative;
+        overflow: hidden;
+        padding-top: 40px;
+
+        @media (max-width: 767px) { height: 80vh; }
+    }
+
+    &__layout {
+        display: flex;
+        height: 100%;
+
+        @media (max-width: 767px) {
+            flex-direction: column;
+            gap: 20px;
+        }
+    }
+
+    .lookbook-products-list {
+        width: 40%;
+        overflow-y: auto;
+        padding: 20px;
+        position: relative;
+        @media (min-width: 768px) {
+            &::after {
+                content: "";
+                position: absolute;
+                right: 0;
+                bottom: 20px;
+                top: 20px;
+                width: 1px;
+                height: auto;
+                background-color: #eee;
+            }
+        }
+
+        @media (max-width: 767px) { 
+            width: 100%; 
+            height: 50%;
+        }
+
+        &::-webkit-scrollbar { width: 5px; }
+        &::-webkit-scrollbar-thumb { background: #ccc; }
+
+        .product-card-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #000;
+            transition: opacity 0.3s;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+
+            @media (max-width: 767px) { 
+                flex-direction: column;
+                width: 100%;
+            }
+    
+            &:hover { opacity: 0.7; }
+            
+            img { 
+                width: 80px; 
+                height: 100px; 
+                object-fit: cover; 
+                 @media (max-width: 767px) { 
+                    width: 100%;
+                    height: auto;
+                 }
+            }
+
+            &__info {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                width: 100%;
+
+                .product-card-item__title { font-size: 14px; }
+                .product-card-item__price { font-size: 12px; color: #555; }
+            }
+
+            &__variants {
+                display: flex;
+                flex-direction: row;
+                justify-content: start;
+
+                :last-child { margin-left: auto; }
+
+                .variant-select { border: none; }
+            }
+        }
+    }
+
+    &__preview {
+        align-items: center;
+        display: flex;
+        padding: 20px;
+        justify-content: center;
+        width: 60%;
+
+        @media (max-width: 767px) { 
+            width: 100%; 
+            height: 50%;
+            overflow: hidden;
+        }
+
+        #main-lookbook-link {
+            display: block;
+            height: 100%;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    &__close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        z-index: 100;
+        background: #fff;
+        border: 1px solid #000;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
